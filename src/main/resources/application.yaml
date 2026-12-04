@@ -85,15 +85,7 @@ spring:
           filters:
             - RewritePath=/api/content-builder/v1/(?<segment>.*), /api/v1/content-builder/$\{segment}
 
-        # 5. Examination Service
-        - id: examination-service
-          uri: ${EXAMINATION_SERVICE_URL:http://examination:8088}
-          predicates:
-            - Path=/api/examination/**
-          filters:
-            - RewritePath=/api/examination/v1/(?<segment>.*), /api/v1/$\{segment}
-
-        # 6. Result Service
+        # 5. Result Service
         # dts-result không có prefix /api/v1 — endpoints ở dạng /v1/results/me/**
         # → bỏ hoàn toàn prefix /api/result, giữ nguyên phần còn lại (gồm /v1/...)
         # dts-result deploy trên VPS hoangcn.com (36.50.176.197), KHÔNG cùng docker host với
