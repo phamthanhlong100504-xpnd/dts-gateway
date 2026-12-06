@@ -69,6 +69,14 @@ spring:
           predicates:
             - Path=/api/learning-intelligence/**
 
+        # 2.9 Direct Simulation Learning Progress served by dts-practice
+        - id: practice-simulation-progress-reroute
+          uri: ${PRACTICE_SERVICE_URL:http://dts-practice-service:8087}
+          predicates:
+            - Path=/api/progress/v1/progress/simulations/learning-overview
+          filters:
+            - RewritePath=/api/progress/(?<segment>.*), /$\{segment}
+
         # 3. Progress Service
         - id: progress-service
           uri: ${PROGRESS_SERVICE_URL:http://dts-progress:8083}
