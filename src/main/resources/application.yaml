@@ -75,7 +75,7 @@ spring:
           predicates:
             - Path=/api/progress/v1/progress/simulations/learning-overview
           filters:
-            - RewritePath=/api/progress/(?<segment>.*), /$\{segment}
+            - RewritePath=/api/progress/v1/(?<segment>.*), /api/v1/$\{segment}
 
         # 3. Progress Service
         - id: progress-service
