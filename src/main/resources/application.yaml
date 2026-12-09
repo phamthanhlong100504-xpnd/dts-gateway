@@ -34,11 +34,19 @@ spring:
           filters:
             - RewritePath=/api/identity/v1/(?<segment>.*), /api/v1/$\{segment}
 
+        # 1.4 Practice Chapter Review Sessions (must match before /api/practice/v1/learning/** reroute)
+        - id: practice-chapter-review-sessions
+          uri: ${PRACTICE_SERVICE_URL:http://dts-practice-service:8087}
+          predicates:
+            - Path=/api/practice/v1/learning/chapters/*/review-sessions, /api/practice/v1/learning/chapters/*/review-sessions/**
+          filters:
+            - RewritePath=/api/practice/v1/(?<segment>.*), /api/v1/$\{segment}
+
         # 1.5 Progress Service Redirect for Legacy Practice Progress Endpoints
         - id: practice-progress-reroute
           uri: ${PROGRESS_SERVICE_URL:http://dts-progress:8083}
           predicates:
-            - Path=/api/practice/v1/learning/**, /api/practice/v1/questions/critical/overview, /api/practice/v1/questions/wrong/**
+            - Path=/api/practice/v1/learning/**, /api/practice/v1/questions/critical/overview, /api/practice/v1/questions/wrong/**, /api/practice/v1/questions/bookmarks, /api/practice/v1/questions/bookmarks/**
           filters:
             - RewritePath=/api/practice/v1/(?<segment>.*), /api/v1/${segment}
 
